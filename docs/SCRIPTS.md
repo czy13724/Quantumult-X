@@ -4,7 +4,7 @@
 
 | 项目名称 | 脚本作者 | 使用说明 | 脚本链接 |
 | :--- | :--- | :--- | :--- |
-| **Al Photo Generator-Collart AI** | David | 要激活高级版，请单击底部的“助手”，然后单击“释放您的 Nicegram 福利”，最后单击底部的“开始”。完成此操作后，Premium 应该已解锁 | [导入链接](https://raw.githubusercontent.com/czy13724/Quantumult-X/main/scripts/AlPhotoGenerator.js) |
+| **Al Photo Generator-Collart AI** | David | 先开脚本再打开软件，未成功尝试恢复购买，下载地址请访问script-path链接获取。 | [导入链接](https://raw.githubusercontent.com/czy13724/Quantumult-X/main/scripts/AlPhotoGenerator.js) |
 | **Aloha Browser VPN: Surf internet with more privacy** | David | You need to create free account first and use the script | [导入链接](https://raw.githubusercontent.com/czy13724/Quantumult-X/main/scripts/AlohaVPNbrowser.js) |
 | **BeautyPlus** | David | 先开脚本再打开软件，未成功尝试恢复购买，下载地址请访问script-path链接获取。 | [导入链接](https://raw.githubusercontent.com/czy13724/Quantumult-X/main/scripts/BeautyPlus.js) |
 | **语言类iTunes合集（此合集只包含learn xx with flashcards）** | Levi | 先开脚本再重新进入一次应用，即可解锁订阅；未解锁需要点击菜单恢复购买。下载链接请通过script-path链接获取。 | [导入链接](https://raw.githubusercontent.com/czy13724/Quantumult-X/main/scripts/Language_iTunes.js) |
@@ -15,8 +15,9 @@
 | **TVRemote** | David | 开脚本再开软件，未成功恢复购买。如使用非qx请使用上述链接或通过script-hub自行转换。下载地址请访问script-path链接获取。 | [导入链接](https://raw.githubusercontent.com/czy13724/Quantumult-X/main/scripts/TVRemote.js) |
 | **Timus** | Levi | 无 | [导入链接](https://raw.githubusercontent.com/czy13724/Quantumult-X/main/scripts/Timus.js) |
 | **whisper memos** | Levi | 先开脚本再打开软件，未成功尝试恢复购买，下载地址请访问script-path链接获取。 | [导入链接](https://raw.githubusercontent.com/czy13724/Quantumult-X/main/scripts/Whispermemos.js) |
-| **傲软投屏** | David | 使用声明： 仅供个人参考学习交流，勿用于其它用途 | [导入链接](https://raw.githubusercontent.com/czy13724/Quantumult-X/main/scripts/artp.js) |
-| **AutoCAD** | David | 使用声明： 仅供个人参考学习交流，勿用于其它用途 | [导入链接](https://raw.githubusercontent.com/czy13724/Quantumult-X/main/scripts/autoCAD.js) |
+| **傲软投屏** | David | — | [导入链接](https://raw.githubusercontent.com/czy13724/Quantumult-X/main/scripts/artp.js) |
+| **AutoCAD** | David | — | [导入链接](https://raw.githubusercontent.com/czy13724/Quantumult-X/main/scripts/autoCAD.js) |
+| **blued** | Sliverkiss | 去除 Blued 登录后个人页面广告 | [导入链接](https://raw.githubusercontent.com/czy13724/Quantumult-X/main/scripts/blued.js) |
 | **camera360** | David | 开脚本再开软件，未成功恢复购买。如使用非qx请使用上述链接或通过script-hub自行转换。下载地址请访问script-path链接获取。 | [导入链接](https://raw.githubusercontent.com/czy13724/Quantumult-X/main/scripts/camera360.js) |
 | **chatpdf** | Levi | 无 | [导入链接](https://raw.githubusercontent.com/czy13724/Quantumult-X/main/scripts/chatpdf.js) |
 | **clearful** | Levi | 先开脚本再打开软件，未成功尝试恢复购买，下载地址请访问script-path链接获取。 | [导入链接](https://raw.githubusercontent.com/czy13724/Quantumult-X/main/scripts/clearful.js) |
@@ -26,5 +27,5 @@
 | **nicegram** | David | 要激活高级版，请单击底部的“助手”，然后单击“释放您的 Nicegram 福利”，最后单击底部的“开始”。完成此操作后，Premium 应该已解锁 | [导入链接](https://raw.githubusercontent.com/czy13724/Quantumult-X/main/scripts/nicegram.js) |
 | **revenuecat合集** | Levi | 远程引用（每一个下载地址对应一个UAMappings） | [导入链接](https://raw.githubusercontent.com/czy13724/Quantumult-X/main/scripts/revenuecat.js) |
 | **ShadowDraw: Learn How to Draw（only iPad）** | Levi | 先开脚本再打开软件，未成功尝试恢复购买，下载地址请访问script-path链接获取。 | [导入链接](https://raw.githubusercontent.com/czy13724/Quantumult-X/main/scripts/shadowdraw.js) |
-| **SNOW-Ai写真  +  EPIK AI 两个软件** | David | 使用声明： 仅供个人参考学习交流，勿用于其它用途 | [导入链接](https://raw.githubusercontent.com/czy13724/Quantumult-X/main/scripts/snow.js) |
+| **SNOW-Ai写真** | David | — | [导入链接](https://raw.githubusercontent.com/czy13724/Quantumult-X/main/scripts/snow.js) |
 | **transcribeAI** | Levi | 先开脚本再打开软件，未成功尝试恢复购买，下载地址请访问script-path链接获取。 | [导入链接](https://raw.githubusercontent.com/czy13724/Quantumult-X/main/scripts/transcribeAI.js) |

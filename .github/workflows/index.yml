@@ -8,6 +8,8 @@ name: Index Sync
 
 on:
   push:
+    branches:
+      - main
     paths:
       - 'scripts/**'
   workflow_dispatch:

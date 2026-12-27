@@ -8,8 +8,10 @@
  * 下载放置到 Quantumult X/Scripts 对应目录后，将远程链接替换为 ip-api.js 并在配置中引用即可
  */
 
+(() => {
 if ($response.statusCode != 200) {
   $done(null);
+  return;
 }
 
 // 国旗 Emoji 转换
@@ -45,7 +47,7 @@ function formatLocation(region, city) {
 
 // 提取 AS 编号
 function extractAS(asString) {
-  const match = asString.match(/\A\S\d+/g);
+  const match = (asString || '').match(/^AS\d+/i);
   return match ? match[0] : '';
 }
 
@@ -99,31 +101,41 @@ function formatSubtitle(prefix, asInfo, ip) {
 }
 
 function truncate(str, maxLen = 10) {
-  if (str.length > maxLen) {
-    const match = str.match(/[\s\S]{0,9}(\ |$)/);
-    return match ? match[0] : str;
-  }
-  return str;
+  if (str.length <= maxLen) return str;
+  const match = str.match(/^[\s\S]{0,9}(?=\ |$)/);
+  return match && match[0].length > 0 ? match[0] : str.slice(0, maxLen);
 }
 
 function formatOrg(isp, org) {
   return isp === org ? isp : `${isp}\n\n${org}`;
 }
 
-const data = JSON.parse($response.body);
-const location = formatLocation(toSimplified(data.regionName), toSimplified(data.city));
-const country = sanitizeCountry(toSimplified(data.country));
+let data;
+try {
+  data = JSON.parse($response.body || '{}');
+} catch (e) {
+  $done(null);
+  return;
+}
+
+if (!data || data.status !== 'success' || !data.countryCode) {
+  $done(null);
+  return;
+}
+
+const location = formatLocation(toSimplified(data.regionName || ''), toSimplified(data.city || ''));
+const country = sanitizeCountry(toSimplified(data.country || ''));
 const fullLocation = combineText(country, location);
 
 const title = `${getFlagEmoji(data.countryCode)} ${truncate(fullLocation)}`;
-const subtitle = formatSubtitle('【Levi】', extractAS(data.as), data.query);
-const ip = data.query;
+const subtitle = formatSubtitle('【Levi】', extractAS(data.as), data.query || '');
+const ip = data.query || '';
 const description = `-----------------------------------\n\n` +
   `国家/地区: ${fullLocation}\n\n` +
-  `时区: ${data.timezone}\n\n` +
-  `IP: ${data.query}\n\n` +
-  `经度: ${data.lon}  纬度: ${data.lat}\n\n` +
-  formatOrg(data.isp, data.org);
+  `时区: ${data.timezone || ''}\n\n` +
+  `IP: ${ip}\n\n` +
+  `经度: ${data.lon ?? ''}  纬度: ${data.lat ?? ''}\n\n` +
+  formatOrg(data.isp || '', data.org || '');
 
 $done({
   title,
@@ -131,3 +143,4 @@ $done({
   ip,
   description
 });
+})();

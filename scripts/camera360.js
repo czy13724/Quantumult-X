@@ -9,7 +9,7 @@
 https:\/\/(?:cdn-bm\.camera360\.com\/api\/iap\/check-receipt|phototask-api\.360in\.com\/user\/profile|cdn-bm\.camera360\.com\/api\/pay\/recovery) url script-response-body https://raw.githubusercontent.com/czy13724/Quantumult-X/main/scripts/camera360.js
 
 [mitm]
-hostname = *.camera360.com
+hostname = *.camera360.com, phototask-api.360in.com
 */
 
 const obj = {

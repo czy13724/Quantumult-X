@@ -19,6 +19,7 @@ const objc = {
       "redeem": {},
       "expires_date_ms": 3859786074000,
       "purchase_date_ms": 1655289297000,
+      // shortcut: product_identifier copied from SpeedTest; replace if app validates exact product ID
       "product_identifier": "SpeedTest_RemoveAd_1_Year_20181015",
       "is_in_intro_offer_period": false,
       "environment": "Production",

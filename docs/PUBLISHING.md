@@ -1,15 +1,14 @@
 # 发布策略说明
 
-本仓库发布流程依赖 GitHub Actions 自动化，统一处理脚本头部说明生成和索引维护。
+本仓库发布流程依赖 GitHub Actions 自动化，统一处理索引维护。
 
 ## 自动化触发
 
 当有提交推送到 `main` 且变更包含 `scripts/**` 时，会触发工作流：
 
-- [`../.github/workflows/build_outputs.yml`](../.github/workflows/build_outputs.yml)
+- [`../.github/workflows/index.yml`](../.github/workflows/index.yml)
 
 该工作流会自动执行：
-- 规范化头部引用说明
 - 生成与更新 `docs/SCRIPTS.md` 索引
 
 如果检测到生成物有变化，会由工作流自动提交并推送到 `main`。

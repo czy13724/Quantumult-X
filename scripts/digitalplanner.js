@@ -12,6 +12,18 @@
 hostname = buy.itunes.apple.com
 */
 
+(() => {
+try {
+  const resp = JSON.parse(($response && $response.body) || '{}');
+  if (resp && resp.receipt && resp.receipt.bundle_id && resp.receipt.bundle_id !== 'com.softwings.DigitalPlanner') {
+    $done({});
+    return;
+  }
+} catch (e) {
+  $done({});
+  return;
+}
+
 const receiptInfo = {
   "quantity": "1",
   "product_id": "com.softwings.DigitalPlanner.2months",
@@ -68,3 +80,4 @@ const Levi = {
 };
 
 $done({ body: JSON.stringify(Levi) });
+})();

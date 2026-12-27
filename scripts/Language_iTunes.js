@@ -27,8 +27,7 @@
 hostname = buy.itunes.apple.com
 */
 
-let Levi01 = JSON.parse((typeof $response !== "undefined" && $response.body) || "{}");
-
+(() => {
 const uaMap = {
   'ReWord%20it_en/2': 'sub_it_en_12_600',
   'ReWord%20en_ru/2': 'sub_en_ru_12_600',
@@ -49,12 +48,25 @@ const uaMap = {
 
 const ua = $request.headers['user-agent'] || $request.headers['User-Agent'] || '';
 
-let targetId = 'sub_it_en_12_600';
+let targetId = '';
 for (const [key, id] of Object.entries(uaMap)) {
   if (ua.includes(key)) {
     targetId = id;
     break;
   }
+}
+
+if (!targetId) {
+  $done({});
+  return;
+}
+
+let Levi01;
+try {
+  Levi01 = JSON.parse((typeof $response !== "undefined" && $response.body) || "{}");
+} catch (e) {
+  $done({});
+  return;
 }
 
 const receipt = {
@@ -93,3 +105,4 @@ Levi01.latest_receipt_info = [receipt];
 Levi01.pending_renewal_info = [renewal];
 
 $done({ body: JSON.stringify(Levi01) });
+})();

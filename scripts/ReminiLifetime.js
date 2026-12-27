@@ -13,23 +13,27 @@ hostname = *.oracle.bendingspoonsapps.com
 */
 
 if ($response.body) {
-  const mgmdev = JSON.parse($response.body);
-  const ids = "com.bigwinepot.nwdn.international.1w_p9_99_pro";
+  try {
+    const mgmdev = JSON.parse($response.body);
+    const ids = "com.bigwinepot.nwdn.international.1w_p9_99_pro";
 
-  if (mgmdev.me) {
-    mgmdev.me.active_subscriptions_ids = [ids];
-    mgmdev.me.active_bundle_subscriptions = [{
-      "expiry": "2080-08-08T08:08:08+00:00",
-      "product_id": ids,
-      "features": ["unlock"]
-    }];
+    if (mgmdev.me) {
+      mgmdev.me.active_subscriptions_ids = [ids];
+      mgmdev.me.active_bundle_subscriptions = [{
+        "expiry": "2080-08-08T08:08:08+00:00",
+        "product_id": ids,
+        "features": ["unlock"]
+      }];
+    }
+
+    if (mgmdev.settings && mgmdev.settings.__identity__) {
+      mgmdev.settings.__identity__.expiration = "2080-08-08T08:08:08+00:00";
+    }
+
+    $done({ body: JSON.stringify(mgmdev) });
+  } catch (e) {
+    $done({});
   }
-
-  if (mgmdev.settings && mgmdev.settings.__identity__) {
-    mgmdev.settings.__identity__.expiration = "2080-08-08T08:08:08+00:00";
-  }
-
-  $done({ body: JSON.stringify(mgmdev) });
 } else {
   $done({});
 }

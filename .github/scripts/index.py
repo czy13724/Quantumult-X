@@ -36,9 +36,9 @@ def main():
         with open(path, 'r', encoding='utf-8') as f:
             content = f.read()
 
-        title = extract(r'项目名称[：:]\s*(.*)', content) or os.path.splitext(name)[0]
-        author = extract(r'项目作者[：:]\s*(.*)', content)
-        desc = extract(r'使用说明[：:]\s*(.*)', content)
+        title = extract(r'项目名称[：:][ \t]*(.*)', content) or os.path.splitext(name)[0]
+        author = extract(r'项目作者[：:][ \t]*(.*)', content)
+        desc = extract(r'使用说明[：:][ \t]*(.*)', content)
         script_url = f'https://raw.githubusercontent.com/{username}/{repo}/main/scripts/{name}'
         rows.append((title, author, desc, script_url))
 

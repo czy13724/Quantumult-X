@@ -12,12 +12,16 @@ https:\/\/api\.alohaprofile\.com\/v1\/profile_info url script-response-body http
 hostname = api.alohaprofile.com
 */
 
-let obj = JSON.parse($response.body || '{}');
+try {
+  let obj = JSON.parse($response.body || '{}');
 
-if (obj.profile) {
-  obj.profile.is_premium = true;
-  obj.profile.end_of_premium = 4000639265;
-  obj.profile._end_of_premium = "2096-09-09 17:07:45";
+  if (obj.profile) {
+    obj.profile.is_premium = true;
+    obj.profile.end_of_premium = 4000639265;
+    obj.profile._end_of_premium = "2096-09-09 17:07:45";
+  }
+
+  $done({ body: JSON.stringify(obj) });
+} catch (e) {
+  $done({});
 }
-
-$done({ body: JSON.stringify(obj) });

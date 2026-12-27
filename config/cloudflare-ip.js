@@ -158,7 +158,7 @@ function getBestIP(info) {
   const valid = info.filter(i => i.loss === "0.00%");
   const arr = valid.map(i => {
     let p = parseFloat(i.ping);
-    let bw = parseFloat(i.bandwidth.replace("mb",""));
+    let bw = parseFloat(String(i.bandwidth || "0").replace("mb",""));
     let score = (100 - p) * 0.5 + bw * 0.5;
     return { ip: i.ip, ping: p, bw, score };
   });
@@ -186,12 +186,14 @@ $task.fetch(myRequest).then(resp => {
     let raw = resp.body;
     if (!raw) return $done($notify("获取失败","无响应"));
 
-    let data = JSON.parse(raw).data;
-    if (!data || !data.cmcc || !data.cmcc.info)
-      return $done($notify("获取失败","无  数据"));
+    // 需要优选的运营商（可选: cmcc / cucc / ctcc）
+    const carrier = "cucc";
+    const data = JSON.parse(raw).data;
+    const info = data && data[carrier] && data[carrier].info;
+    if (!Array.isArray(info) || info.length === 0)
+      return $done($notify("获取失败", "无可用数据"));
 
-    // 需要优选的运营商（可自行更改）
-    let best = getBestIP(data.cucc.info);
+    let best = getBestIP(info);
     if (!best) return $done($notify("无可用IP","为空"));
 
     let newIP = best.ip;

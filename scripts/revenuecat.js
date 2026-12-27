@@ -16,51 +16,54 @@ Currency Converter Calculator：https://apps.apple.com/app/id6448364347
 hostname = api.revenuecat.com
 */
 
+// shortcut: 8 standalone RevenueCat scripts remain separate until their User-Agent prefixes are captured
 const Q = {};
-const Q1 = JSON.parse((typeof $response !== "undefined" && $response.body) || null);
+let Q1 = null;
+if (typeof $response !== "undefined" && $response.body) {
+  try {
+    Q1 = JSON.parse($response.body);
+  } catch (e) {
+    Q1 = null;
+  }
+}
 
 if (typeof $response === "undefined") {
   delete $request.headers["x-revenuecat-etag"];
   delete $request.headers["X-RevenueCat-ETag"];
   Q.headers = $request.headers;
 } else if (Q1 && Q1.subscriber) {
-  Q1.subscriber.subscriptions = Q1.subscriber.subscriptions || {};
-  Q1.subscriber.entitlements = Q1.subscriber.entitlements || {};
-
-  for (const key in $request.headers) {
-    const reg = /^[a-z]+$/;
-    if (key === "User-Agent" && !reg.test(key)) {
-      const lowerkey = key.toLowerCase();
-      $request.headers[lowerkey] = $request.headers[key];
-      delete $request.headers[key];
-    }
-  }
-
-  const UA = $request.headers['user-agent'];
+  const UA = $request.headers['user-agent'] || $request.headers['User-Agent'] || '';
   const UAMappings = {
     'Currency%20Converter%20Calculator/66': { name: 'Premium', id: 'currency_converter_life_time_pro' },
   };
 
-  const data = {
-    "expires_date": "2099-12-31T12:00:00Z",
-    "original_purchase_date": "2023-09-01T11:00:00Z",
-    "purchase_date": "2023-09-01T11:00:00Z",
-    "ownership_type": "PURCHASED",
-    "store": "app_store"
-  };
+  if (UA) {
+    Q1.subscriber.subscriptions = Q1.subscriber.subscriptions || {};
+    Q1.subscriber.entitlements = Q1.subscriber.entitlements || {};
 
-  for (const i in UAMappings) {
-    if (new RegExp(`^${i}`, 'i').test(UA)) {
-      const { name, id } = UAMappings[i];
-      Q1.subscriber.subscriptions = {};
-      Q1.subscriber.subscriptions[id] = data;
-      Q1.subscriber.entitlements[name] = JSON.parse(JSON.stringify(data));
-      Q1.subscriber.entitlements[name].product_identifier = id;
-      break;
+    const data = {
+      "expires_date": "2099-12-31T12:00:00Z",
+      "original_purchase_date": "2023-09-01T11:00:00Z",
+      "purchase_date": "2023-09-01T11:00:00Z",
+      "ownership_type": "PURCHASED",
+      "store": "app_store"
+    };
+
+    let matched = false;
+    for (const i in UAMappings) {
+      if (new RegExp(`^${i}`, 'i').test(UA)) {
+        const { name, id } = UAMappings[i];
+        Q1.subscriber.subscriptions = {};
+        Q1.subscriber.subscriptions[id] = data;
+        Q1.subscriber.entitlements[name] = JSON.parse(JSON.stringify(data));
+        Q1.subscriber.entitlements[name].product_identifier = id;
+        matched = true;
+        break;
+      }
     }
-  }
 
-  Q.body = JSON.stringify(Q1);
+    if (matched) Q.body = JSON.stringify(Q1);
+  }
 }
 
 $done(Q);
